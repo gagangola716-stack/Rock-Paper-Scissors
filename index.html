@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors</title>
+    <meta
+      name="description"
+      content="A stylish Rock Paper Scissors game built with HTML, CSS, Bootstrap, and JavaScript."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-page">
+      <div class="container py-4 py-md-5">
+        <section class="hero-shell mx-auto">
+          <div class="score-board">
+            <div class="brand-copy">
+              <p class="eyebrow mb-2">ARCADE MODE</p>
+              <h1 class="game-title mb-0">Rock Paper Scissors</h1>
+              <p class="game-subtitle mb-0">
+                Pick one move. The computer answers instantly.
+              </p>
+            </div>
+
+            <div class="score-card">
+              <span class="score-label">CURRENT SCORE</span>
+              <h2 id="scoreValue" class="score-value mb-0">0</h2>
+            </div>
+          </div>
+        </section>
+
+        <section id="pickScreen" class="pick-screen mx-auto mt-4 mt-md-5">
+          <div class="screen-card">
+            <div class="screen-top">
+              <div>
+                <p class="section-kicker mb-2">MAKE YOUR PICK</p>
+                <h2 class="screen-title mb-0">Choose your fighter</h2>
+              </div>
+              <p class="screen-note mb-0">All three options are always visible.</p>
+            </div>
+
+            <div class="choices-row">
+              <button
+                class="choice-btn choice-paper"
+                data-choice="paper"
+                aria-label="Choose paper"
+              >
+                <span class="choice-inner">
+                  <svg
+                    class="choice-icon"
+                    viewBox="0 0 64 64"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M29 8c2.4 0 4 1.8 4 4.4V27h1V10.5c0-2.4 1.7-4.5 4.2-4.5S42 8 42 10.5V27h1V14.5c0-2.4 1.6-4.5 4-4.5s4 2.1 4 4.5V31.8c0 10.8-7.2 18.2-17.2 18.2h-6.1c-6.3 0-11.7-3.4-14.8-9.3l-4.3-8.4c-1.1-2.2-.4-4.8 1.7-6 2-1.1 4.2-.6 5.8 1.1l5 5.3h1V12.4C22 9.8 23.8 8 26 8s3.9 1.8 3.9 4.4V27h1V12.4C30.9 9.8 30.8 8 29 8Z"
+                    />
+                  </svg>
+                </span>
+                <span class="choice-name">Paper</span>
+              </button>
+
+              <button
+                class="choice-btn choice-rock"
+                data-choice="rock"
+                aria-label="Choose rock"
+              >
+                <span class="choice-inner">
+                  <svg
+                    class="choice-icon"
+                    viewBox="0 0 64 64"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M18.5 27.8v-9.6c0-2.6 1.8-4.5 4.1-4.5s4.1 1.9 4.1 4.5v9.1h1.6V15.7c0-2.5 1.8-4.5 4.1-4.5s4.1 2 4.1 4.5v11.6h1.5V17.8c0-2.5 1.8-4.5 4.1-4.5s4.1 2 4.1 4.5v12.7h1.5v-8.7c0-2.5 1.8-4.5 4.1-4.5s4.1 2 4.1 4.5v10.8c0 11.4-7.6 19.4-18.8 19.4H30.6c-7.7 0-13.8-4.2-17.1-11.8l-2.2-5.2c-1.1-2.5-.2-5.3 2.2-6.4 2.1-1 4.5-.2 5 1.4Z"
+                    />
+                  </svg>
+                </span>
+                <span class="choice-name">Rock</span>
+              </button>
+
+              <button
+                class="choice-btn choice-scissors"
+                data-choice="scissors"
+                aria-label="Choose scissors"
+              >
+                <span class="choice-inner">
+                  <svg
+                    class="choice-icon"
+                    viewBox="0 0 64 64"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M18.5 16.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 18a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM49 15.4c1.3-1.3 3.4-1.3 4.7 0s1.3 3.4 0 4.7L39.8 34l13.9 13.9c1.3 1.3 1.3 3.4 0 4.7s-3.4 1.3-4.7 0L35.1 38.7l-5.6 5.6c-.8.8-1.7 1.2-2.8 1.2h-2.2c-.8 0-1.4-.6-1.4-1.4V42c0-1 .4-2 1.2-2.8L29.9 34l-5.6-5.6c-.8-.8-1.2-1.8-1.2-2.8v-2.1c0-.8.6-1.4 1.4-1.4h2.2c1 0 2 .4 2.8 1.2l5.6 5.6L49 15.4Z"
+                    />
+                  </svg>
+                </span>
+                <span class="choice-name">Scissors</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen mx-auto mt-4 mt-md-5 d-none">
+          <div class="screen-card result-card">
+            <div class="result-top text-center">
+              <p class="section-kicker mb-2">ROUND RESULT</p>
+              <h2 id="roundMessage" class="round-message mb-2">YOU WIN</h2>
+              <p id="roundDetail" class="round-detail mb-0">Ready for another round?</p>
+            </div>
+
+            <div class="result-layout">
+              <div class="result-side">
+                <p class="result-label">YOUR PICK</p>
+                <div id="playerChoice" class="result-circle empty-choice">
+                  <span>?</span>
+                </div>
+              </div>
+
+              <div class="result-middle">
+                <div class="versus-badge">VS</div>
+                <button id="playAgainBtn" class="btn btn-light play-btn">
+                  PLAY AGAIN
+                </button>
+              </div>
+
+              <div class="result-side">
+                <p class="result-label">COMPUTER PICK</p>
+                <div id="computerChoice" class="result-circle empty-choice">
+                  <span>?</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
